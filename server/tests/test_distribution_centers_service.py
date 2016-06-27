@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime
-from json import loads, dumps
+from json import loads
 import server.services.demos as demo_service
 import server.services.users as user_service
 import server.services.distribution_centers as distribution_center_service
@@ -79,7 +79,7 @@ class GetDistributionCentersTestCase(unittest.TestCase):
                 self.assertTrue(distribution_center_json.get('address').get('latitude'))
                 self.assertTrue(distribution_center_json.get('address').get('longitude'))
 
-            # Check that shipment address is valid, if present
+            # Check that distribution center contact is valid, if present
             if distribution_center_json.get('contact'):
                 self.assertTrue(distribution_center_json.get('contact').get('name'))
 
@@ -133,7 +133,7 @@ class GetDistributionCenterTestCase(unittest.TestCase):
             self.assertTrue(distribution_center_json.get('address').get('latitude'))
             self.assertTrue(distribution_center_json.get('address').get('longitude'))
 
-        # Check that shipment address is valid, if present
+        # Check that distribution center contact is valid, if present
         if distribution_center_json.get('contact'):
             self.assertTrue(distribution_center_json.get('contact').get('name'))
 
